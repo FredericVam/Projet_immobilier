@@ -1,0 +1,37 @@
+extends ../layout.pug
+block breadcrumb  
+    li
+        a(href='#')
+            em.fa.fa-home &nbsp;
+    li(class='active') Biens
+
+block content
+    .d-grid.gap-2.d-md-flex.justify-content-md-end
+        a.btn.btn-primary.me-md-2(href="/admin/realty/add") Créer un bien
+    
+    if realties && realties.length > 0
+        table.table
+            thead 
+                tr 
+                    th #
+                    th Adresse 
+                    th town 
+                    th Email
+                    th Téléphone
+
+                    th(width="1%") 
+            tbody
+                each realty in realties
+                    tr
+                        td #{realty.id}
+                        td #{realty.address1}
+                        td #{realty.email}
+                        td #{realty.phone}
+                        td.text-nowrap 
+                            a.btn.btn-primary(href="/admin/user/edit/"+realty.id)
+                                i.fa.fa-edit
+                            span &nbsp;&nbsp;
+                            a.btn.btn-danger(href="/admin/user/delete/"+realty.id)
+                                i.fa.fa-trash
+    else 
+        .alert.alert-info Aucun bien

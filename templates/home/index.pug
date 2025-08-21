@@ -1,0 +1,13 @@
+extends ../layout.pug
+
+block content
+    .container
+        if session.user 
+            p BIENVENUE 
+            // #{session.user.lastname} #{session.user.firstname}
+        else 
+            p Vous n'êtes pas connecté
+
+            //img(src="/img/Picture1.jpg")
+                
+    //a.administration-link.btn(href="/admin") Administration  // Ajoutez le lien vers la page d'administration
